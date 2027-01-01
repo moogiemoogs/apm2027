@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0d9488" id="themeColorMeta" />
+  <title>APM 2027 — Sub-5 Training Plan</title>
+
+  <!-- Inline Web App Manifest via Data URI -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Ayala Philippine Marathon 2027","short_name":"APM 2027","start_url":".","display":"standalone","background_color":"#0f172a","theme_color":"#0d9488"}' />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and native-like touch behavior */
+    html, body {
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    /* Hide scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Tab fade-in transition */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel { animation: fadeSlideIn 0.22s ease-out; }
+
+    /* Custom checkbox bounce */
+    @keyframes checkPop {
+      0% { transform: scale(0.85); }
+      50% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .check-pop { animation: checkPop 0.22s ease-out; }
+
+    /* Safe area insets for Android/iOS */
+    .pb-safe { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+    .bottom-nav-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+    /* Range slider polish */
+    input[type="range"] {
+      accent-color: #0d9488;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-teal-200 dark:selection:bg-teal-800">
+
+  <!-- TOP APP HEADER -->
+  <header class="sticky top-0 z-40 pt-safe bg-white/85 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <!-- Runner SVG Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="15" cy="5" r="2"></circle>
+            <path d="M5 17l4-4 3 3 4-5 3 2"></path>
+            <path d="M9 13l-2-4 5-1 2 3"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-extrabold tracking-tight truncate leading-tight">APM 2027 · Sub-5</h1>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate" id="headerSubtitle">14-Week Training Plan</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Legend / Abbreviations Tooltip Button -->
+        <button id="legendBtn" aria-label="Abbreviation Legend" class="w-11 h-11 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Abbreviations & Paces Legend">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4M12 8h.01"></path>
+          </svg>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="themeToggleBtn" aria-label="Toggle Dark Mode" class="w-11 h-11 rounded-xl flex items-center justify-center text-slate-600 dark:text-amber-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Settings / Backup Modal Button -->
+        <button id="settingsBtn" aria-label="Settings and Backup" class="w-11 h-11 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-lg mx-auto px-4 pt-4 pb-safe space-y-4">
+
+    <!-- Toast Notification Banner (No alert()) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white dark:bg-teal-500 dark:text-slate-950 text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-200 max-w-[90vw] text-center"></div>
+
+    <!-- ==================== TAB 1: TODAY & DASHBOARD ==================== -->
+    <section id="tab-today" class="tab-panel space-y-4">
+      <!-- Race Countdown Card -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 dark:from-teal-900 dark:via-slate-900 dark:to-emerald-950 text-white p-5 shadow-md border border-teal-500/20">
+        <div class="absolute -right-6 -top-6 w-32 h-32 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-semibold tracking-wide uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              Race Countdown
+            </span>
+            <h2 class="mt-2 text-lg font-extrabold leading-tight">Ayala Philippine Marathon 2027</h2>
+            <p class="text-xs text-teal-100 mt-0.5">Sun, Apr 4, 2027 · 12:00 AM GMT+8</p>
+            <p class="text-[11px] text-teal-100/90 mt-0.5">Ayala Triangle Gardens, Makati City</p>
+          </div>
+          <div class="text-right shrink-0 bg-white/10 backdrop-blur-sm rounded-2xl px-3.5 py-2.5 border border-white/15">
+            <div id="countdownDays" class="text-3xl font-extrabold leading-none tabular-nums">--</div>
+            <div class="text-[10px] font-semibold uppercase tracking-wider text-teal-100 mt-1">Days</div>
+            <div id="countdownHours" class="text-[11px] font-semibold text-emerald-200 mt-0.5 tabular-nums">-- hrs</div>
+          </div>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <a href="https://maps.google.com/?q=Ayala+Triangle+Gardens+Makati+City+Philippines" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition-colors min-h-[38px]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Google Maps
+          </a>
+          <a href="https://raceroster.com/events/2027/167164/ayala-philippine-marathon-2027" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white text-teal-800 hover:bg-teal-50 text-xs font-bold transition-colors min-h-[38px]">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"></path></svg>
+            Race Roster
+          </a>
+        </div>
+      </div>
+
+      <!-- Target Pill Row -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <div class="shrink-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-bold text-teal-700 dark:text-teal-300">Sub-5:00:00 Goal</div>
+        <div class="shrink-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-semibold">MP 6:55–7:05/km</div>
+        <div class="shrink-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-semibold">Easy ~8:00/km</div>
+        <div class="shrink-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm text-xs font-semibold">LT ~5:30/km</div>
+      </div>
+
+      <!-- Overall Progress Dashboard -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- Distance Ring Card -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Distance</span>
+            <span id="overallDistPct" class="text-xs font-bold text-teal-600 dark:text-teal-400">0%</span>
+          </div>
+          <div class="my-2 flex items-baseline gap-1">
+            <span id="overallCompletedKm" class="text-2xl font-extrabold tabular-nums">0.0</span>
+            <span id="overallPlannedKm" class="text-xs font-medium text-slate-500 dark:text-slate-400">/ 425.2 km</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="overallDistBar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Sessions Completed Card -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Sessions Done</span>
+            <span id="overallSessionsPct" class="text-xs font-bold text-emerald-600 dark:text-emerald-400">0%</span>
+          </div>
+          <div class="my-2 flex items-baseline gap-1">
+            <span id="overallSessionsDone" class="text-2xl font-extrabold tabular-nums">0</span>
+            <span id="overallSessionsTotal" class="text-xs font-medium text-slate-500 dark:text-slate-400">/ 85 active</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="overallSessionsBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Workout Spotlight Card -->
+      <div id="todayWorkoutCard" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Morning RHR Check-in Widget -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              Morning RHR Check-in
+            </h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Baseline: <strong>65 bpm</strong> · Flag if ≥ 72 bpm (+7 above)</p>
+          </div>
+          <span id="rhrBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Not logged</span>
+        </div>
+
+        <div id="rhrWarningBanner" class="hidden rounded-xl p-3 text-xs font-semibold border"></div>
+
+        <div class="flex items-center gap-2">
+          <input id="rhrInput" type="number" min="35" max="140" step="1" placeholder="e.g. 64" class="flex-1 min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <button id="saveRhrBtn" class="min-h-[44px] px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition-colors shrink-0">Log RHR</button>
+        </div>
+
+        <!-- Mini SVG RHR Trend Line -->
+        <div class="pt-1">
+          <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+            <span>Recent RHR Trend (last 7 logs)</span>
+            <span>Dashed = 72 bpm gate</span>
+          </div>
+          <div id="rhrChartContainer" class="w-full h-20 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 flex items-center justify-center overflow-hidden"></div>
+        </div>
+      </div>
+
+      <!-- Interactive 14-Week Mileage Bar Chart -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold">14-Week Mileage Roadmap</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Tap any bar to open that week in Plan</p>
+          </div>
+          <span class="text-[11px] font-semibold text-teal-600 dark:text-teal-400">Avg 30.4 km</span>
+        </div>
+        <div id="mileageChart" class="w-full overflow-x-auto no-scrollbar"></div>
+        <div class="flex flex-wrap gap-x-3 gap-y-1.5 pt-1 text-[10px] font-medium text-slate-500 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>Post-Sick</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Base/Build</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-teal-400"></span>Cutback</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>Peak (W11 44 km)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500"></span>Taper</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Race (W14 51.2 km)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PLAN (14-WEEK SCHEDULE) ==================== -->
+    <section id="tab-plan" class="tab-panel hidden space-y-4">
+      <!-- Top Controls: View Mode Toggle -->
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold">14-Week Schedule</h2>
+        <button id="toggleOverviewBtn" class="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-teal-700 dark:text-teal-300 shadow-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+          All Weeks Table
+        </button>
+      </div>
+
+      <!-- Horizontal Week Selector Pills -->
+      <div id="weekPillsContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- All Weeks Compact Overview Table (hidden by default) -->
+      <div id="allWeeksOverview" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+        <div class="p-3.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs font-bold">All 14 Weeks Summary (Live Totals)</span>
+          <span id="overviewGrandTotal" class="text-xs font-extrabold text-teal-600 dark:text-teal-400">425.2 km</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="px-3 py-2">Wk</th>
+                <th class="px-2 py-2">Phase</th>
+                <th class="px-2 py-2 text-right">Planned</th>
+                <th class="px-2 py-2 text-right">Done</th>
+                <th class="px-3 py-2 text-right">WoW %</th>
+              </tr>
+            </thead>
+            <tbody id="allWeeksTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Selected Week Header Card -->
+      <div id="weekHeaderCard" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3"></div>
+
+      <!-- Daily Workout Cards List -->
+      <div id="dailyCardsContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: TIPS (SCIENCE, CALCULATORS & GEAR) ==================== -->
+    <section id="tab-tips" class="tab-panel hidden space-y-4">
+      <h2 class="text-base font-extrabold">Coaching Tips & Calculators</h2>
+
+      <!-- Prior Marathon History Progression Card -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div>
+          <h3 class="text-sm font-bold">The Sub-5:00 Bridge</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Your marathon progression toward Ayala 2027</p>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>Manila Marathon (Aug 2025)</span><span class="tabular-nums text-slate-500 dark:text-slate-400">~6:30 · 9:15/km</span></div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-slate-400 rounded-full" style="width: 100%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>Philippine Marathon (Feb 2026)</span><span class="tabular-nums text-teal-600 dark:text-teal-400">~5:18 · 7:32/km</span></div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-sky-500 rounded-full" style="width: 81.5%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-semibold mb-1"><span>Yokohama Marathon (Oct 2026)</span><span class="tabular-nums text-indigo-600 dark:text-indigo-400">~5:30 · 7:49/km</span></div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full" style="width: 84.6%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between font-bold mb-1"><span>Ayala PH Marathon (Apr 4, 2027)</span><span class="tabular-nums text-emerald-600 dark:text-emerald-400">Sub-5:00 · 6:55–7:05/km</span></div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full" style="width: 76.9%"></div></div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-900/60 p-3 text-xs text-slate-700 dark:text-slate-300 space-y-1.5">
+          <p class="font-bold text-teal-800 dark:text-teal-300">Key Lessons Applied</p>
+          <p>• <strong>Heat vs Cool Air:</strong> Yokohama's cool autumn hides cardiac drift (HR rising at steady pace). April Manila humidity amplifies it—bank patience in km 1–20.</p>
+          <p>• <strong>No Early Surges:</strong> Hold 6:55–7:05/km early even if legs feel amazing under the midnight lights.</p>
+          <p>• <strong>Cramps & Load:</strong> Unilateral strength + steady carb fueling beat relying on salt alone for preventing late-race cramps.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Race Fueling Calculator -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold">Race Fueling Calculator</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Plan carbs, sodium & gel timing</p>
+          </div>
+          <span class="text-xs font-extrabold text-teal-600 dark:text-teal-400" id="fuelFinishDisplay">4:58:00</span>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <label for="fuelMinutes">Target Finish Time</label>
+              <span id="fuelMinsLabel">298 min (4h 58m)</span>
+            </div>
+            <input id="fuelMinutes" type="range" min="270" max="360" step="1" value="298" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <label for="fuelCarbs">Carb Target (g/hr)</label>
+              <span id="fuelCarbsLabel">65 g/hr</span>
+            </div>
+            <input id="fuelCarbs" type="range" min="60" max="90" step="5" value="65" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <label for="fuelSodium">Sodium Target (mg/hr)</label>
+              <span id="fuelSodiumLabel">650 mg/hr</span>
+            </div>
+            <input id="fuelSodium" type="range" min="500" max="1000" step="50" value="650" class="w-full" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-2.5 text-center border border-slate-100 dark:border-slate-700/50">
+            <div id="outTotalCarbs" class="text-base font-extrabold text-teal-600 dark:text-teal-400 tabular-nums">323 g</div>
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Total Carbs</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-2.5 text-center border border-slate-100 dark:border-slate-700/50">
+            <div id="outTotalSodium" class="text-base font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">3,228 mg</div>
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Total Sodium</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/70 p-2.5 text-center border border-slate-100 dark:border-slate-700/50">
+            <div id="outGelCount" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">13–14</div>
+            <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Gels (22–25g)</div>
+          </div>
+        </div>
+        <p id="outGelInterval" class="text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 rounded-xl p-2.5">
+          Aim for 1 gel every ~22 minutes + sips from your 500 mL homemade honey-salt-water soft flask.
+        </p>
+      </div>
+
+      <!-- Interactive Sub-5 Split Planner -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold">Sub-5 Split Planner</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">12:00 AM GMT+8 gun start</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button data-preset-min="295" class="split-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-teal-100 dark:hover:bg-teal-900 transition-colors">4:55</button>
+            <button data-preset-min="299" class="split-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-teal-600 text-white transition-colors">4:59</button>
+            <button data-preset-min="300" class="split-preset-btn px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-slate-800 hover:bg-teal-100 dark:hover:bg-teal-900 transition-colors">5:00</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-semibold">
+          <span>Target Pace</span>
+          <span id="splitPaceLabel" class="text-teal-600 dark:text-teal-400 font-bold tabular-nums">7:05 /km</span>
+        </div>
+        <input id="splitMinutes" type="range" min="285" max="310" step="1" value="299" class="w-full" />
+        <div class="overflow-x-auto rounded-xl border border-slate-100 dark:border-slate-800">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 dark:bg-slate-800/70 text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="px-3 py-2">Distance</th>
+                <th class="px-3 py-2 text-right">Elapsed</th>
+                <th class="px-3 py-2 text-right">Clock (AM)</th>
+              </tr>
+            </thead>
+            <tbody id="splitTableBody" class="divide-y divide-slate-100 dark:divide-slate-800 tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Gear & Recovery Playbook Accordions -->
+      <div class="space-y-2.5">
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden" open>
+          <summary class="flex items-center justify-between p-4 cursor-pointer list-none min-h-[52px]">
+            <span class="text-sm font-bold">Running Tech & Gear</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 border-t border-slate-100 dark:border-slate-800 pt-3">
+            <p>• <strong>Garmin Forerunner 965 ONLY:</strong> Keep <em>Performance Condition</em> alerts turned OFF. Wear the wrist strap snugly on tempo and warm days for reliable optical HR accuracy.</p>
+            <p>• <strong>Shokz OpenRun Pro 2:</strong> Open-ear design keeps you aware of traffic around Makati and Parañaque.</p>
+            <p>• <strong>Strength Kit:</strong> Parallel bars (PB), resistance bands, and light dumbbells.</p>
+            <p>• <strong>Hydration:</strong> 500 mL soft flask with honey-salt-water mix.</p>
+          </div>
+        </details>
+
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-4 cursor-pointer list-none min-h-[52px]">
+            <span class="text-sm font-bold">Post-Sickness Safety Rules (Weeks 1–2)</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 border-t border-slate-100 dark:border-slate-800 pt-3">
+            <p>• <strong>Azithromycin Window:</strong> ~15-day tissue activity window (~68 hr elimination half-life) spans Weeks 1–2. Keep effort strictly aerobic and conversational.</p>
+            <p>• <strong>Immediate Stop Triggers:</strong> Dizziness, ear pressure, cough/blood returning, chest tightness, palpitations, or morning RHR ≥ 7–10 bpm above your 65 bpm baseline (≥ 72 bpm).</p>
+          </div>
+        </details>
+
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-4 cursor-pointer list-none min-h-[52px]">
+            <span class="text-sm font-bold">Metro Manila Heat & Air Quality</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 border-t border-slate-100 dark:border-slate-800 pt-3">
+            <p>• Check PM2.5 / air quality before 5:00 AM Saturday long runs. If poor, swap to indoor mobility using the "Revise / Life Event" button.</p>
+            <p>• Run loops along well-lit sidewalks or shaded parks and hydrate with cool water after hot efforts.</p>
+          </div>
+        </details>
+
+        <details class="group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <summary class="flex items-center justify-between p-4 cursor-pointer list-none min-h-[52px]">
+            <span class="text-sm font-bold">Non-Elite Pacing Reminder</span>
+            <svg class="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="px-4 pb-4 text-xs text-slate-600 dark:text-slate-300 space-y-1.5 border-t border-slate-100 dark:border-slate-800 pt-3">
+            <p>• Your conversational easy pace (~8:00 min/km) and lactate threshold (~5:30 min/km) are exactly where they should be for a Sub-5 build. Ignore social media comparisons—consistency wins marathons!</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: REMINDERS & CHECKLISTS ==================== -->
+    <section id="tab-reminders" class="tab-panel hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold">Reminders & Checklists</h2>
+        <button id="exportIcsBtn" class="min-h-[40px] px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          Export .ics
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="reminderFilterPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <!-- Checklist Progress Bar -->
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm">
+        <div class="flex justify-between text-xs font-bold mb-1.5">
+          <span>Checklist Progress</span>
+          <span id="reminderProgressText" class="text-teal-600 dark:text-teal-400">0 / 0 done</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="reminderProgressBar" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Add Custom Reminder Form -->
+      <form id="addReminderForm" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm space-y-2.5">
+        <input id="newReminderText" type="text" required placeholder="Add a custom reminder (e.g., Buy gels)..." class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <div class="flex gap-2">
+          <input id="newReminderDate" type="text" placeholder="Due / Week (e.g. Mar 1)" class="flex-1 min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <select id="newReminderCategory" class="min-h-[40px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="Custom">Custom</option>
+            <option value="Recovery">Recovery</option>
+            <option value="Milestones">Milestones</option>
+            <option value="Taiwan Trip">Taiwan Trip</option>
+            <option value="Race Week">Race Week</option>
+          </select>
+          <button type="submit" class="min-h-[40px] px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shrink-0">Add</button>
+        </div>
+      </form>
+
+      <!-- Reminder Items List -->
+      <div id="remindersList" class="space-y-2"></div>
+    </section>
+
+  </main>
+
+  <!-- FIXED MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bottom-nav-safe bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
+      <button data-tab="today" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-teal-600 dark:text-teal-400 font-bold transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span class="text-[11px]">Today</span>
+      </button>
+      <button data-tab="plan" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span class="text-[11px]">Plan</span>
+      </button>
+      <button data-tab="tips" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span class="text-[11px]">Tips</span>
+      </button>
+      <button data-tab="reminders" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 dark:text-slate-400 font-medium transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path></svg>
+        <span class="text-[11px]">Reminders</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL: REVISE WORKOUT / LIFE EVENT ==================== -->
+  <div id="reviseModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">Revise / Life Event</h3>
+          <p id="reviseModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Week 1 · Day</p>
+        </div>
+        <button id="closeReviseModal" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">✕</button>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Quick Adjustments</p>
+        <div class="grid grid-cols-1 gap-2">
+          <button type="button" data-preset="sick" class="preset-btn text-left px-3.5 py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/30 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-100 transition-colors">
+            🤒 Sick / Dizzy → Skip & Rest (0 km)
+          </button>
+          <button type="button" data-preset="weather" class="preset-btn text-left px-3.5 py-2.5 rounded-xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/70 dark:bg-sky-950/30 text-xs font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100 transition-colors">
+            🌧️ Weather / Air Quality (PM2.5) → Indoor Mobility (0 km)
+          </button>
+          <button type="button" data-preset="trim" class="preset-btn text-left px-3.5 py-2.5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 text-xs font-bold text-amber-700 dark:text-amber-300 hover:bg-amber-100 transition-colors">
+            ⏱️ Busy Schedule → Trim Distance -25%
+          </button>
+          <button type="button" data-preset="easy" class="preset-btn text-left px-3.5 py-2.5 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition-colors">
+            ☀️ Fatigue / High Heat → Cap at Easy Pace (8:00–8:30/km)
+          </button>
+        </div>
+      </div>
+
+      <!-- Swap Day Within Week -->
+      <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-3 border border-slate-200/70 dark:border-slate-700/60 flex items-center gap-2">
+        <span class="text-xs font-bold shrink-0">Swap with:</span>
+        <select id="swapDaySelect" class="flex-1 min-h-[38px] px-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-semibold"></select>
+        <button type="button" id="applySwapBtn" class="min-h-[38px] px-3 rounded-lg bg-slate-800 dark:bg-teal-600 text-white text-xs font-bold">Swap</button>
+      </div>
+
+      <!-- Editable Fields -->
+      <div class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Status</label>
+            <select id="reviseStatus" class="mt-1 w-full min-h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold">
+              <option value="Scheduled">Scheduled</option>
+              <option value="Modified">Modified</option>
+              <option value="Skipped/Rest">Skipped/Rest</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Planned km</label>
+            <input id="reviseKm" type="number" step="0.1" min="0" class="mt-1 w-full min-h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold" />
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500">Custom Title</label>
+          <input id="reviseTitle" type="text" class="mt-1 w-full min-h-[42px] px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-semibold" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-slate-500">Custom Prescription / Notes</label>
+          <textarea id="reviseDetail" rows="3" class="mt-1 w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"></textarea>
+        </div>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" id="restoreDayBtn" class="min-h-[44px] px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300">Restore PDF</button>
+        <button type="button" id="saveReviseBtn" class="flex-1 min-h-[44px] rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS & BACKUP ==================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Settings & Backup</h3>
+        <button id="closeSettingsModal" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <button id="exportJsonBtn" class="w-full min-h-[46px] px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold flex items-center justify-between">
+          <span>Export Backup Data (.json)</span>
+          <span>↓</span>
+        </button>
+        <label class="w-full min-h-[46px] px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold flex items-center justify-between cursor-pointer">
+          <span>Import Backup Data (.json)</span>
+          <span>↑</span>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="settingsExportIcsBtn" class="w-full min-h-[46px] px-4 rounded-xl border border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 text-xs font-bold flex items-center justify-between">
+          <span>Download Calendar Alerts (.ics)</span>
+          <span>📅</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 p-3.5 text-xs space-y-1.5 border border-slate-100 dark:border-slate-700/60">
+        <p class="font-bold">Android Home Screen Install (Galaxy S23 Ultra)</p>
+        <p class="text-slate-600 dark:text-slate-300">1. Open this page in <strong>Chrome</strong> or <strong>Samsung Internet</strong>.</p>
+        <p class="text-slate-600 dark:text-slate-300">2. Tap the menu (<strong>⋮</strong> or <strong>≡</strong>) → <strong>Add to Home screen</strong> / <strong>Install app</strong>.</p>
+        <p class="text-slate-600 dark:text-slate-300">3. Launch it from your home screen for a full-screen, native-app experience.</p>
+      </div>
+
+      <div class="rounded-2xl bg-amber-50 dark:bg-amber-950/30 p-3.5 text-[11px] text-amber-900 dark:text-amber-200 border border-amber-200/70 dark:border-amber-900/60">
+        <strong>Medical & Safety Disclaimer:</strong> Post-sickness return guidelines are informational only. Consult a physician before running if dizziness, ear pressure, cough/blood, chest tightness, palpitations, or elevated morning RHR persist.
+      </div>
+
+      <div id="resetConfirmArea" class="pt-1">
+        <button id="resetPlanBtn" class="w-full min-h-[44px] rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors">
+          Reset Entire Plan to Original PDF Values
+        </button>
+        <div id="resetDoubleCheck" class="hidden mt-2 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 space-y-2">
+          <p class="text-xs font-bold text-rose-700 dark:text-rose-300">Are you sure? This erases all logged runs, RHR history, and edits.</p>
+          <div class="flex gap-2">
+            <button id="cancelResetBtn" class="flex-1 min-h-[38px] rounded-lg bg-white dark:bg-slate-800 text-xs font-bold">Cancel</button>
+            <button id="confirmResetBtn" class="flex-1 min-h-[38px] rounded-lg bg-rose-600 text-white text-xs font-bold">Yes, Reset All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEGEND / ABBREVIATIONS ==================== -->
+  <div id="legendModal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Abbreviations & Legend</h3>
+        <button id="closeLegendModal" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2 text-xs">
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>WU</strong><span>Warm-up (easy jog before intensity)</span></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>CD</strong><span>Cool-down (easy jog after intensity)</span></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>LT</strong><span>Lactate Threshold (~5:25–5:40/km)</span></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>MP</strong><span>Marathon Pace (6:55–7:05/km)</span></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>SL</strong><span>Single-Leg exercise</span></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>PB</strong><span>Parallel Bars (for inverted rows)</span></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>ecc</strong><span>Eccentric (slow 3-second lowering phase)</span></div>
+        <div class="flex justify-between p-2 rounded-xl bg-slate-50 dark:bg-slate-800/60"><strong>RHR</strong><span>Morning Resting Heart Rate (baseline 65 bpm)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. ORIGINAL 14-WEEK PDF PLAN DATA (Dec 28, 2026 – Apr 4, 2027)
+     *************************************************************************/
+    const RACE_DATE_ISO = '2027-04-04T00:00:00+08:00';
+    const PLAN_START_ISO = '2026-12-28T00:00:00+08:00';
+    const STORAGE_KEY = 'apm2027_sub5_app_v1';
+
+    const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+    const DEFAULT_PLAN = [
+      {
+        week: 1, dates: 'Dec 28, 2026 – Jan 3, 2027', phase: 'Post-Sickness 1', color: 'sky',
+        note: 'Post-sickness return (azithromycin ~15-day tissue window active). Stop/rest if dizzy, cough/blood returns, chest tightness, palpitations, or RHR ≥ 7–10 bpm above 65 bpm.',
+        days: [
+          { day: 'Mon', date: 'Dec 28', cat: 'Calisthenics', title: 'Light Recovery Upper, Core & Calves', detail: '2x8–10 Incline/Regular Pushups, 2x12 Upright/Supported SL Calf Raises, 2x10 Two-Leg Glute Bridges, 2x6/side Dead Bugs; NO Pike Pushups, NO Split Squats if dizzy.', km: 0.0 },
+          { day: 'Tue', date: 'Dec 29', cat: 'Easy Run', title: 'Easy Run-Walk', detail: 'Easy Run-Walk (8:10–8:30/km, zero intensity).', km: 5.0 },
+          { day: 'Wed', date: 'Dec 30', cat: 'Calisthenics', title: 'Light Stability & PB Rows', detail: '2x8–10 PB Inverted Rows [light], 2x10 Two-Leg Glute Bridges, 2x6/side Bird-Dogs [upright gaze], 2x20s/side Modified Side Planks [no dips]; NO SL RDLs/Cossacks until dizziness-free.', km: 0.0 },
+          { day: 'Thu', date: 'Dec 31', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (8:00–8:30/km).', km: 4.0 },
+          { day: 'Fri', date: 'Jan 1', cat: 'Calisthenics', title: 'Gentle Core & Mobility', detail: '2x6–8 Light Diamond/Close-Grip Pushups, 2x10 Light Glute Bridges, 2x6/side Bird-Dogs, 2x6/side 90/90 Hip Switches + Thread Needle.', km: 0.0 },
+          { day: 'Sat', date: 'Jan 2', cat: 'Long Run', title: 'Easy Long Run', detail: 'Easy Long Run (8:00–8:30/km, walk breaks OK).', km: 7.0 },
+          { day: 'Sun', date: 'Jan 3', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest, light walking, gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 2, dates: 'Jan 4 – Jan 10, 2027', phase: 'Post-Sickness 2', color: 'sky',
+        note: 'Still aerobic only; end of ~15-day azithromycin clearance window. Keep effort conversational; defer strides/intensity if any cough or ear pressure remains.',
+        days: [
+          { day: 'Mon', date: 'Jan 4', cat: 'Calisthenics', title: 'Controlled Upper, Core & Calves', detail: '2–3x10 Pushups, 2x8/leg Bodyweight Split Squats [skip if dizzy], 2–3x12 SL Calf Raises, 2–3x8/side Dead Bugs; add 2x6 gentle Pike Pushups ONLY if zero ear pressure/dizziness.', km: 0.0 },
+          { day: 'Tue', date: 'Jan 5', cat: 'Easy Run', title: 'Easy Aerobic Run', detail: 'Easy aerobic (8:00–8:20/km) + opt. 4x20s light strides if 100% clear.', km: 5.0 },
+          { day: 'Wed', date: 'Jan 6', cat: 'Calisthenics', title: 'Controlled Legs & PB Rows', detail: '2x8/leg Bodyweight SL RDLs [normal tempo, skip if dizzy], 2x10/leg SL Bridges, 2x6/side shallow Cossack Squats, 2–3x10 PB Inverted Rows, 2x8/side Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Jan 7', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (8:00–8:20/km).', km: 4.0 },
+          { day: 'Fri', date: 'Jan 8', cat: 'Calisthenics', title: 'Core & Pre-Long Run Mobility', detail: '2–3x8–10 Diamond Pushups, 2x10 Bridges, 2–3x8/side Bird-Dogs, 2x6/side 90/90 Hip Switches + Thread Needle; opt. 2x15 gentle Pogo Hops & 2x4 Inchworms ONLY if balance 100% clear.', km: 0.0 },
+          { day: 'Sat', date: 'Jan 9', cat: 'Long Run', title: 'Easy Long Run', detail: 'Easy Long Run (8:00–8:20/km).', km: 10.0 },
+          { day: 'Sun', date: 'Jan 10', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest, light walking, gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 3, dates: 'Jan 11 – Jan 17, 2027', phase: 'Base', color: 'emerald',
+        note: 'Re-entry week: first controlled tempo touch if Weeks 1–2 were symptom-free; revert to easy if HR drifts unusually high.',
+        days: [
+          { day: 'Mon', date: 'Jan 11', cat: 'Calisthenics', title: 'Upper Body, Core & Calves', detail: '3x8 Pike Pushups, 3x12 Pushups, 2x10 Split Squats, 3x15 SL Calf Raises, 3x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Jan 12', cat: 'Tempo Run', title: 'Easy-Tempo Run', detail: '1.5 km WU + 3 km Easy-Tempo (5:50–6:05/km) + 1.5 km CD.', km: 6.0 },
+          { day: 'Wed', date: 'Jan 13', cat: 'Calisthenics', title: 'Unilateral Legs & PB Rows', detail: '3x10/leg SL RDLs, 3x12/leg SL Bridges, 2x8 Cossack Squats, 3x10 Inverted Rows, 3x10 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Jan 14', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:45–8:10/km).', km: 5.0 },
+          { day: 'Fri', date: 'Jan 15', cat: 'Calisthenics', title: 'Triceps, Core & Mobility', detail: '3x10 Diamond Pushups, 2x10 Bridges + 2x20–30 gentle Pogo Hops [if balance clear], 3x6 Inchworms, 3x8 Bird-Dogs, 2x8 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Jan 16', cat: 'Long Run', title: 'Easy Long Run', detail: 'Easy Long Run (7:50–8:15/km).', km: 13.0 },
+          { day: 'Sun', date: 'Jan 17', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 4, dates: 'Jan 18 – Jan 24, 2027', phase: 'Build 1', color: 'emerald',
+        note: 'Build 6-day rhythm; test 500 mL honey-salt-water soft flask on Saturday 15 km.',
+        days: [
+          { day: 'Mon', date: 'Jan 18', cat: 'Calisthenics', title: 'Upper Body, Core & Calves', detail: '3x10 Pike Pushups, 3x12 Pushups, 2x10 Split Squats, 3x15 SL Calf Raises, 3x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Jan 19', cat: 'Tempo Run', title: 'Tempo Run', detail: '1.5 km WU + 4 km Tempo (5:45–6:00/km) + 1.5 km CD.', km: 7.0 },
+          { day: 'Wed', date: 'Jan 20', cat: 'Calisthenics', title: 'Unilateral Legs & PB Rows', detail: '3x10–12/leg SL RDLs, 3x12–14/leg SL Bridges, 2x8 Cossacks, 3x10–12 Inverted Rows, 3x10–12 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Jan 21', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:45–8:05/km).', km: 6.0 },
+          { day: 'Fri', date: 'Jan 22', cat: 'Calisthenics', title: 'Triceps, Core & Mobility', detail: '3x10–12 Diamond Pushups, 2x10 Bridges + 2x30 Pogo Hops, 3x6–8 Inchworms, 3x8 Bird-Dogs, 2x8 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Jan 23', cat: 'Long Run', title: 'Easy Long Run', detail: 'Easy Long Run (7:50–8:15/km). Test 500 mL honey-salt-water soft flask.', km: 15.0 },
+          { day: 'Sun', date: 'Jan 24', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 5, dates: 'Jan 25 – Jan 31, 2027', phase: 'Build 1', color: 'emerald',
+        note: 'First short Marathon Pace finish; practice pre-run meal & 1 gel at km 9–10.',
+        days: [
+          { day: 'Mon', date: 'Jan 25', cat: 'Calisthenics', title: 'Upper Body, Core & Calves', detail: '3x10 Pike Pushups, 3x15 Pushups, 2x10 Split Squats, 3x15 SL Calf Raises, 3x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Jan 26', cat: 'Tempo Run', title: 'Tempo Run', detail: '2 km WU + 4 km Tempo (5:40–5:55/km) + 2 km CD.', km: 8.0 },
+          { day: 'Wed', date: 'Jan 27', cat: 'Calisthenics', title: 'Unilateral Legs & PB Rows', detail: '3x10–12/leg SL RDLs [3s ecc], 3x12–15/leg SL Bridges [3s ecc], 2x8 Cossacks, 3x10–12 Inverted Rows, 3x10 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Jan 28', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:40–8:00/km).', km: 6.0 },
+          { day: 'Fri', date: 'Jan 29', cat: 'Calisthenics', title: 'Triceps, Core & Mobility', detail: '3x12 Diamond Pushups, 2x10 Bridges + 2x30 Pogo Hops, 3x6–8 Inchworms, 3x8 Bird-Dogs, 2x8 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Jan 30', cat: 'Long Run', title: 'Long Run w/ MP Finish', detail: '14 km Easy (7:50/km) + 3 km @ MP (6:55–7:05/km).', km: 17.0 },
+          { day: 'Sun', date: 'Jan 31', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 6, dates: 'Feb 1 – Feb 7, 2027', phase: 'Cutback 1', color: 'teal',
+        note: 'Absorb Build 1 load; drop calisthenics to 2 sets.',
+        days: [
+          { day: 'Mon', date: 'Feb 1', cat: 'Calisthenics', title: 'Deload Upper/Core', detail: '2x8 Pike Pushups, 2x12 Pushups, 2x8 Split Squats, 2x12 SL Calf Raises, 2x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Feb 2', cat: 'Tempo Run', title: 'Tempo Run', detail: '1.5 km WU + 3 km Tempo (5:45–6:00/km) + 1.5 km CD.', km: 6.0 },
+          { day: 'Wed', date: 'Feb 3', cat: 'Calisthenics', title: 'Deload Legs & PB Rows', detail: '2x8/leg SL RDLs, 2x10/leg SL Bridges, 2x6 Cossacks, 2x10 Inverted Rows, 2x8 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Feb 4', cat: 'Easy Run', title: 'Easy Recovery Run', detail: 'Easy recovery (8:00–8:20/km).', km: 5.0 },
+          { day: 'Fri', date: 'Feb 5', cat: 'Calisthenics', title: 'Light Pre-Run Activation', detail: '2x10 Diamond Pushups, 2x10 Bridges + 2x20 Pogo Hops, 2x6 Inchworms, 2x6 Bird-Dogs, 2x6 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Feb 6', cat: 'Long Run', title: 'Cutback Long Run', detail: 'Cutback Long Run (7:55–8:15/km).', km: 12.0 },
+          { day: 'Sun', date: 'Feb 7', cat: 'Rest/Mobility', title: 'Rest & Deep Recovery', detail: 'Deep recovery, sleep, light stretching.', km: 0.0 }
+        ]
+      },
+      {
+        week: 7, dates: 'Feb 8 – Feb 14, 2027', phase: 'Build 2', color: 'emerald',
+        note: 'First threshold interval session; fuel every 35–40 min on Saturday.',
+        days: [
+          { day: 'Mon', date: 'Feb 8', cat: 'Calisthenics', title: 'Upper Body, Core & Calves', detail: '3x10 Pike Pushups, 3x15 Pushups, 2x10 Split Squats, 3x15 SL Calf Raises, 3x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Feb 9', cat: 'Tempo Run', title: 'LT Intervals', detail: '1.75 km WU + 2x2 km LT (5:25–5:40/km, 0.5 km jog rec) + 1.75 km CD.', km: 8.0 },
+          { day: 'Wed', date: 'Feb 10', cat: 'Calisthenics', title: 'Unilateral Legs & PB Rows', detail: '3x12/leg SL RDLs [3s ecc], 3x15/leg SL Bridges [3s ecc], 2x8 Cossacks, 3x12 Inverted Rows, 3x12 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Feb 11', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:35–8:00/km).', km: 6.0 },
+          { day: 'Fri', date: 'Feb 12', cat: 'Calisthenics', title: 'Triceps, Core & Mobility', detail: '3x12–15 Diamond Pushups, 2x10 Bridges + 2x30 Pogo Hops, 3x8 Inchworms, 3x8 Bird-Dogs, 2x8 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Feb 13', cat: 'Long Run', title: 'Long Run w/ MP Finish', detail: '14 km Easy + 5 km @ MP (6:55–7:05/km).', km: 19.0 },
+          { day: 'Sun', date: 'Feb 14', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 8, dates: 'Feb 15 – Feb 21, 2027', phase: 'Build 2', color: 'emerald',
+        note: 'Keep 21 km strictly aerobic; hydrate every 30–40 min in Metro Manila heat.',
+        days: [
+          { day: 'Mon', date: 'Feb 15', cat: 'Calisthenics', title: 'Upper Body, Core & Calves', detail: '3x12 Pike Pushups, 3x16 Pushups, 2x10 Split Squats, 3x15 SL Calf Raises, 3x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Feb 16', cat: 'Tempo Run', title: 'Tempo Run', detail: '2 km WU + 5 km Tempo (5:40–5:55/km) + 2 km CD.', km: 9.0 },
+          { day: 'Wed', date: 'Feb 17', cat: 'Calisthenics', title: 'Unilateral Legs & PB Rows', detail: '3x12/leg SL RDLs [3s ecc], 3x15/leg SL Bridges [3s ecc], 2x8 Cossacks, 3x12 Inverted Rows, 3x12 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Feb 18', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:35–8:00/km).', km: 7.0 },
+          { day: 'Fri', date: 'Feb 19', cat: 'Calisthenics', title: 'Triceps, Core & Mobility', detail: '3x15 Diamond Pushups, 2x10 Bridges + 2x30 Pogo Hops, 3x8 Inchworms, 3x8 Bird-Dogs, 2x8 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Feb 20', cat: 'Long Run', title: 'Easy Long Run (Half-Marathon dist.)', detail: 'Easy Long Run (7:45–8:10/km).', km: 21.0 },
+          { day: 'Sun', date: 'Feb 21', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 9, dates: 'Feb 22 – Feb 28, 2027', phase: 'Cutback 2', color: 'teal',
+        note: 'Mid-cycle recovery before peak marathon-specific weeks; drop calisthenics to 2 sets.',
+        days: [
+          { day: 'Mon', date: 'Feb 22', cat: 'Calisthenics', title: 'Deload Upper/Core', detail: '2x8 Pike Pushups, 2x12 Pushups, 2x8 Split Squats, 2x12 SL Calf Raises, 2x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Feb 23', cat: 'Tempo Run', title: 'Tempo Run', detail: '2 km WU + 3 km Tempo (5:40–5:55/km) + 2 km CD.', km: 7.0 },
+          { day: 'Wed', date: 'Feb 24', cat: 'Calisthenics', title: 'Deload Legs & PB Rows', detail: '2x8/leg SL RDLs, 2x10/leg SL Bridges, 2x6 Cossacks, 2x10 Inverted Rows, 2x8 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Feb 25', cat: 'Easy Run', title: 'Easy Recovery Run', detail: 'Easy recovery (8:00–8:20/km).', km: 6.0 },
+          { day: 'Fri', date: 'Feb 26', cat: 'Calisthenics', title: 'Light Pre-Run Activation', detail: '2x10 Diamond Pushups, 2x10 Bridges + 2x20 Pogo Hops, 2x6 Inchworms, 2x6 Bird-Dogs, 2x6 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Feb 27', cat: 'Long Run', title: 'Cutback Long Run', detail: 'Cutback Long Run (7:55–8:15/km).', km: 16.0 },
+          { day: 'Sun', date: 'Feb 28', cat: 'Rest/Mobility', title: 'Rest & Deep Recovery', detail: 'Deep recovery, sleep, light stretching.', km: 0.0 }
+        ]
+      },
+      {
+        week: 10, dates: 'Mar 1 – Mar 7, 2027', phase: 'Peak 1', color: 'amber',
+        note: 'Rehearse full race fueling (aim 60–90 g carbs/hr, 500–1,000 mg sodium/hr); +2 km above W8 high.',
+        days: [
+          { day: 'Mon', date: 'Mar 1', cat: 'Calisthenics', title: 'Upper, Core & Maint Legs', detail: '3x10 Pike Pushups, 3x15 Pushups, 2x8 Split Squats, 3x15 SL Calf Raises, 3x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Mar 2', cat: 'Tempo Run', title: 'Tempo Run', detail: '2 km WU + 6 km Tempo (5:35–5:50/km) + 2 km CD.', km: 10.0 },
+          { day: 'Wed', date: 'Mar 3', cat: 'Calisthenics', title: 'Maintenance Legs & PB Rows', detail: '2x8–10/leg SL RDLs [no 3s ecc], 2x10–12/leg SL Bridges, 2x6 Cossacks, 3x10–12 Inverted Rows, 3x10 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Mar 4', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:35–8:00/km).', km: 7.0 },
+          { day: 'Fri', date: 'Mar 5', cat: 'Calisthenics', title: 'Triceps, Core & Mobility', detail: '3x12 Diamond Pushups, 2x10 Bridges + 2x30 Pogo Hops, 3x6–8 Inchworms, 3x8 Bird-Dogs, 2x8 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Mar 6', cat: 'Long Run', title: 'Long Run w/ MP Finish', detail: '14 km Easy + 8 km @ MP (6:55–7:05/km).', km: 22.0 },
+          { day: 'Sun', date: 'Mar 7', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 11, dates: 'Mar 8 – Mar 14, 2027', phase: 'Peak 2 (Peak)', color: 'amber',
+        note: 'Peak Week (3 wks out); 25 km / 3.5-hr cap respected; full race kit, shoes, & carb/electrolyte dress rehearsal.',
+        days: [
+          { day: 'Mon', date: 'Mar 8', cat: 'Calisthenics', title: 'Upper, Core & Maint Legs', detail: '3x10 Pike Pushups, 3x15 Pushups, 2x8 Split Squats, 3x12 SL Calf Raises, 3x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Mar 9', cat: 'Tempo Run', title: 'LT Intervals', detail: '2 km WU + 2x3 km LT (5:25–5:40/km, 1.0 km jog rec) + 2 km CD.', km: 11.0 },
+          { day: 'Wed', date: 'Mar 10', cat: 'Calisthenics', title: 'Light Maint Legs & PB Rows', detail: '2x8/leg SL RDLs [no 3s ecc], 2x10/leg SL Bridges, 2x6 Cossacks, 3x10 Inverted Rows, 3x10 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Mar 11', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:35–8:00/km).', km: 8.0 },
+          { day: 'Fri', date: 'Mar 12', cat: 'Calisthenics', title: 'Gentle Pre-Run Mobility', detail: '2x10–12 Diamond Pushups, 2x10 Bridges + 2x20 Pogo Hops, 2x6 Inchworms, 2x6 Bird-Dogs, 2x6 90/90 Hip Switches.', km: 0.0 },
+          { day: 'Sat', date: 'Mar 13', cat: 'Long Run', title: 'Peak Long Run', detail: '16 km Easy + 9 km @ MP (6:55–7:05/km).', km: 25.0 },
+          { day: 'Sun', date: 'Mar 14', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 12, dates: 'Mar 15 – Mar 21, 2027', phase: 'Taper 1', color: 'indigo',
+        travelBadge: '✈️ Taiwan Departure: Mar 19, AirAsia Z2 128',
+        note: 'Taper begins (~68% of peak volume); drop intensity/volume of strength to keep legs fresh.',
+        days: [
+          { day: 'Mon', date: 'Mar 15', cat: 'Calisthenics', title: 'Taper Upper/Core', detail: '2x8 Pike Pushups, 2x10 Pushups, 1x8 Light Split Squats, 2x12 SL Calf Raises, 2x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Mar 16', cat: 'Tempo Run', title: 'Tempo Run', detail: '2 km WU + 4 km Tempo (5:40–5:55/km) + 2 km CD.', km: 8.0 },
+          { day: 'Wed', date: 'Mar 17', cat: 'Calisthenics', title: 'Taper Deload Legs & PB Rows', detail: '1x8/leg SL RDLs, 1x10/leg SL Bridges, 1x6 Cossacks, 2x10 Inverted Rows, 2x8 Side Planks w/ Dip.', km: 0.0 },
+          { day: 'Thu', date: 'Mar 18', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:45–8:05/km).', km: 6.0 },
+          { day: 'Fri', date: 'Mar 19', cat: 'Calisthenics', title: 'Light Activation', detail: '2x8–10 Diamond Pushups, 1x10 Bridges + 1x20 Pogo Hops, 2x6 Inchworms, 2x6 Bird-Dogs, 2x6 90/90 Hip Switches. [Flight Z2 128 MNL→TPE evening departure!]', km: 0.0 },
+          { day: 'Sat', date: 'Mar 20', cat: 'Long Run', title: 'Taper Long Run', detail: '12 km Easy + 4 km @ MP (6:55–7:05/km). [In Taipei, Taiwan]', km: 16.0 },
+          { day: 'Sun', date: 'Mar 21', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest and gentle mobility.', km: 0.0 }
+        ]
+      },
+      {
+        week: 13, dates: 'Mar 22 – Mar 28, 2027', phase: 'Taper 2', color: 'indigo',
+        travelBadge: '✈️ Taiwan Taper Trip: Taipei & Jiufen overnight Mar 24–25, Return Mar 27 Z2 127',
+        note: 'Final tune-up week (~48% of peak); prioritize sleep, hydration, and light movement.',
+        days: [
+          { day: 'Mon', date: 'Mar 22', cat: 'Calisthenics', title: 'Taper Upper/Core', detail: '2x8 Pike Pushups, 2x10 Pushups, 1x8 Bodyweight Split Squats, 2x10 SL Calf Raises, 2x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Mar 23', cat: 'Tempo Run', title: 'MP Tune-Up', detail: '1.5 km WU + 3 km @ MP (6:55–7:05/km) + 1.5 km CD.', km: 6.0 },
+          { day: 'Wed', date: 'Mar 24', cat: 'Calisthenics', title: 'Light Activation', detail: '1x8/leg Light SL RDLs, 1x10/leg Glute Bridges, 2x8 Inverted Rows, 1x8 Side Planks; no heavy leg fatigue. [Jiufen overnight Mar 24–25!]', km: 0.0 },
+          { day: 'Thu', date: 'Mar 25', cat: 'Easy Run', title: 'Easy Run', detail: 'Easy conversational (7:50–8:15/km).', km: 5.0 },
+          { day: 'Fri', date: 'Mar 26', cat: 'Calisthenics', title: 'Mobility & Activation', detail: '1–2x8 Diamond Pushups, 1x10 Glute Bridges, 2x6 Inchworms, gentle hip mobility; zero leg soreness.', km: 0.0 },
+          { day: 'Sat', date: 'Mar 27', cat: 'Long Run', title: 'Easy Long Run', detail: 'Easy Long Run (7:50–8:15/km). [Return flight Z2 127 TPE→MNL 8:25 PM — run early morning!]', km: 10.0 },
+          { day: 'Sun', date: 'Mar 28', cat: 'Rest/Mobility', title: 'Rest & Mobility', detail: 'Full rest, travel recovery, hydration.', km: 0.0 }
+        ]
+      },
+      {
+        week: 14, dates: 'Mar 29 – Apr 4, 2027', phase: 'Race Week', color: 'rose',
+        note: 'Race Week! Carb load Thu–Sat; steady early splits at 6:55–7:05/km, stay hydrated early in heat.',
+        days: [
+          { day: 'Mon', date: 'Mar 29', cat: 'Calisthenics', title: 'Light Upper & Mobility', detail: '2x10 Pushups, 5-min mobility warm-up, 2x8 Dead Bugs.', km: 0.0 },
+          { day: 'Tue', date: 'Mar 30', cat: 'Easy Run', title: 'Easy Shakeout + Strides', detail: 'Easy Shakeout (8:00/km) + 4x100m light strides.', km: 4.0 },
+          { day: 'Wed', date: 'Mar 31', cat: 'Rest/Mobility', title: 'Complete Rest / Dynamic Stretching', detail: 'No Leg Calisthenics, gentle mobility only.', km: 0.0 },
+          { day: 'Thu', date: 'Apr 1', cat: 'Easy Run', title: 'Easy Shakeout', detail: 'Easy Shakeout (8:00–8:20/km).', km: 3.0 },
+          { day: 'Fri', date: 'Apr 2', cat: 'Rest/Mobility', title: 'Complete Rest / Carb-Loading & Hydration', detail: 'Familiar low-fiber carbs + steady electrolytes.', km: 0.0 },
+          { day: 'Sat', date: 'Apr 3', cat: 'Easy Run', title: 'Optional Shakeout', detail: 'Optional 2 km Shakeout / Walk. Bank afternoon sleep before midnight gun start!', km: 2.0 },
+          { day: 'Sun', date: 'Apr 4', cat: 'Marathon Race', title: 'RACE DAY: Ayala Philippine Marathon 2027 (Sub-5:00)', detail: '12:00 AM GMT+8 gun start, Ayala Triangle Gardens, Makati City.', km: 42.2 }
+        ]
+      }
+    ];
+
+    const DEFAULT_REMINDERS = [
+      { id: 'r1', cat: 'Recovery', due: 'Week 2 (Jan 4–10)', text: 'Confirm zero dizziness / ear pressure before adding Pike Pushups or Split Squats in Week 2 (Jan 4–10)', done: false },
+      { id: 'r2', cat: 'Recovery', due: 'Weeks 1–2', text: 'Log morning RHR daily during Weeks 1–2 (stop/rest if ≥ 72 bpm)', done: false },
+      { id: 'r3', cat: 'Recovery', due: 'Jan 12', text: 'Complete Week 1–2 symptom-free before introducing Week 3 Easy-Tempo (Jan 12)', done: false },
+      { id: 'r4', cat: 'Milestones', due: 'Jan 23', text: 'Test 500 mL honey-salt-water soft flask on Week 4 Sat 15 km (Jan 23)', done: false },
+      { id: 'r5', cat: 'Milestones', due: 'Jan 30', text: 'Practice pre-run meal + 1 energy gel at km 9–10 on Week 5 Sat 17 km (Jan 30)', done: false },
+      { id: 'r6', cat: 'Milestones', due: 'Feb 13', text: 'Fuel every 35–40 min on Week 7 Sat 19 km (Feb 13)', done: false },
+      { id: 'r7', cat: 'Milestones', due: 'Feb 20', text: 'Hydrate every 30–40 min on Week 8 Sat 21 km in Metro Manila heat (Feb 20)', done: false },
+      { id: 'r8', cat: 'Milestones', due: 'Mar 6', text: 'Rehearse 60–90 g carbs/hr & 500–1,000 mg sodium/hr on Week 10 Sat 22 km (Mar 6)', done: false },
+      { id: 'r9', cat: 'Milestones', due: 'Mar 13', text: 'Full race kit, shoes, & electrolyte dress rehearsal on Week 11 Peak 25 km (Mar 13)', done: false },
+      { id: 'r10', cat: 'Taiwan Trip', due: 'Mar 19', text: 'Pack running shoes, socks, Garmin Forerunner 965 charger & Shokz for Flight Z2 128 (Mar 19)', done: false },
+      { id: 'r11', cat: 'Taiwan Trip', due: 'Mar 20–26', text: 'Keep Week 12 Sat 16 km & Week 13 Taipei/Jiufen hikes easy-moderate (Mar 20–26) — avoid quad burnout on stairs!', done: false },
+      { id: 'r12', cat: 'Taiwan Trip', due: 'Mar 27', text: 'Run Week 13 Sat 10 km early morning before Flight Z2 127 (8:25 PM, Mar 27) & hydrate heavily in-flight', done: false },
+      { id: 'r13', cat: 'Race Week', due: 'Race Week', text: 'Claim race kit & verify bib timing chip attached properly', done: false },
+      { id: 'r14', cat: 'Race Week', due: 'Apr 1–3', text: 'Thu–Sat carb-loading meals (low fiber, familiar rice/bread/banana/honey foods) & taper hydration (Apr 1–3)', done: false },
+      { id: 'r15', cat: 'Race Week', due: 'Apr 3', text: 'Prep flat-lay kit: singlet, bib, shoes, Garmin 965 charged 100%, 500 mL soft flask, gels, anti-chafe balm', done: false },
+      { id: 'r16', cat: 'Race Week', due: 'Apr 3–4', text: 'Midnight gun start plan (Apr 4, 12:00 AM GMT+8): bank afternoon sleep Sat Apr 3, light pre-race meal 2.5–3 hrs before, transport to Ayala Triangle Gardens early', done: false },
+    ];
+
+    /*************************************************************************
+     * 2. STATE MANAGEMENT (LOCALSTORAGE)
+     *************************************************************************/
+    let state = {
+      darkMode: false,
+      activeTab: 'today',
+      selectedWeek: 1,
+      reminderFilter: 'All',
+      showOverview: false,
+      plan: [],        // Deep clone of DEFAULT_PLAN with user edits/status/actualKm/notes
+      rhrLogs: [],     // [{ date: 'YYYY-MM-DD', bpm: 64 }]
+      reminders: [],
+      calculators: {
+        fuelMinutes: 298,
+        fuelCarbs: 65,
+        fuelSodium: 650,
+        splitMinutes: 299
+      }
+    };
+
+    function cloneDefaultPlan() {
+      return DEFAULT_PLAN.map(w => ({
+        ...w,
+        days: w.days.map(d => ({
+          ...d,
+          origTitle: d.title,
+          origDetail: d.detail,
+          origKm: d.km,
+          status: 'Scheduled',
+          completed: false,
+          actualKm: null,
+          userNote: '',
+          modified: false
+        }))
+      }));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!state.plan || state.plan.length !== 14) state.plan = cloneDefaultPlan();
+          if (!state.reminders) state.reminders = JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
+          if (!state.rhrLogs) state.rhrLogs = [];
+        } else {
+          state.plan = cloneDefaultPlan();
+          state.reminders = JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
+        }
+      } catch (e) {
+        state.plan = cloneDefaultPlan();
+        state.reminders = JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
+      }
+      // Auto-detect current week
+      state.selectedWeek = detectCurrentWeek();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore quota errors */ }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+        el.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    function detectCurrentWeek() {
+      const now = new Date();
+      const start = new Date(PLAN_START_ISO);
+      const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0) return 1;
+      const wk = Math.floor(diffDays / 7) + 1;
+      return Math.min(Math.max(wk, 1), 14);
+    }
+
+    function detectTodayDayIndex() {
+      const now = new Date();
+      const jsDay = now.getDay(); // 0=Sun, 1=Mon...
+      return jsDay === 0 ? 6 : jsDay - 1;
+    }
+
+    /*************************************************************************
+     * 3. THEME & NAVIGATION
+     *************************************************************************/
+    function applyTheme() {
+      const root = document.documentElement;
+      const meta = document.getElementById('themeColorMeta');
+      if (state.darkMode) {
+        root.classList.add('dark');
+        meta.setAttribute('content', '#020617');
+      } else {
+        root.classList.remove('dark');
+        meta.setAttribute('content', '#0d9488');
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('text-teal-600', isActive);
+        btn.classList.toggle('dark:text-teal-400', isActive);
+        btn.classList.toggle('font-bold', isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
+        btn.classList.toggle('dark:text-slate-400', !isActive);
+        btn.classList.toggle('font-medium', !isActive);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+    }
+
+    /*************************************************************************
+     * 4. CALCULATIONS: WEEK TOTALS, WoW DELTA & %
+     *************************************************************************/
+    function getWeekPlannedKm(weekObj) {
+      return Number(weekObj.days.reduce((sum, d) => sum + (Number(d.km) || 0), 0).toFixed(1));
+    }
+    function getWeekCompletedKm(weekObj) {
+      return Number(weekObj.days.reduce((sum, d) => {
+        if (!d.completed) return sum;
+        const val = d.actualKm !== null && d.actualKm !== '' ? Number(d.actualKm) : Number(d.km);
+        return sum + (isNaN(val) ? 0 : val);
+      }, 0).toFixed(1));
+    }
+
+    function getWoWInfo(weekIdx) {
+      if (weekIdx === 0) return { delta: null, pct: null, badgeClass: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300', label: 'Baseline' };
+      const curr = getWeekPlannedKm(state.plan[weekIdx]);
+      const prev = getWeekPlannedKm(state.plan[weekIdx - 1]);
+      const delta = Number((curr - prev).toFixed(1));
+      const pct = prev > 0 ? Number(((delta / prev) * 100).toFixed(1)) : 0;
+
+      if (weekIdx === 13) {
+        return { delta, pct, badgeClass: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-amber-300 border border-indigo-200 dark:border-amber-500/40', label: 'Race Wk' };
+      }
+      if (pct < 0) return { delta, pct, badgeClass: 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300', label: 'Cutback/Taper' };
+      if (pct <= 15.0) return { delta, pct, badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300', label: 'Conservative' };
+      if (pct <= 30.0) return { delta, pct, badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300', label: 'Elevated' };
+      return { delta, pct, badgeClass: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300', label: 'Steep Jump' };
+    }
+
+    /*************************************************************************
+     * 5. TAB 1: TODAY & DASHBOARD RENDERING
+     *************************************************************************/
+    function updateCountdown() {
+      const now = new Date();
+      const race = new Date(RACE_DATE_ISO);
+      const diff = race - now;
+      if (diff <= 0) {
+        document.getElementById('countdownDays').textContent = '0';
+        document.getElementById('countdownHours').textContent = 'Race Day!';
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById('countdownDays').textContent = days;
+      document.getElementById('countdownHours').textContent = `${hours} hrs`;
+    }
+
+    function renderTodayDashboard() {
+      updateCountdown();
+      const totalPlanned = Number(state.plan.reduce((s, w) => s + getWeekPlannedKm(w), 0).toFixed(1));
+      const totalCompleted = Number(state.plan.reduce((s, w) => s + getWeekCompletedKm(w), 0).toFixed(1));
+      const distPct = totalPlanned > 0 ? Math.min(100, Math.round((totalCompleted / totalPlanned) * 100)) : 0;
+
+      document.getElementById('overallCompletedKm').textContent = totalCompleted.toFixed(1);
+      document.getElementById('overallPlannedKm').textContent = `/ ${totalPlanned.toFixed(1)} km`;
+      document.getElementById('overallDistPct').textContent = `${distPct}%`;
+      document.getElementById('overallDistBar').style.width = `${distPct}%`;
+
+      let activeTotal = 0;
+      let activeDone = 0;
+      state.plan.forEach(w => w.days.forEach((d, idx) => {
+        if (idx < 6 || d.cat === 'Marathon Race') {
+          activeTotal++;
+          if (d.completed) activeDone++;
+        }
+      }));
+      const sessPct = activeTotal > 0 ? Math.round((activeDone / activeTotal) * 100) : 0;
+      document.getElementById('overallSessionsDone').textContent = activeDone;
+      document.getElementById('overallSessionsTotal').textContent = `/ ${activeTotal} active`;
+      document.getElementById('overallSessionsPct').textContent = `${sessPct}%`;
+      document.getElementById('overallSessionsBar').style.width = `${sessPct}%`;
+
+      // Current Week & Today's Workout Spotlight
+      const curWeekNum = detectCurrentWeek();
+      const curDayIdx = detectTodayDayIndex();
+      const wObj = state.plan[curWeekNum - 1];
+      const dObj = wObj.days[curDayIdx];
+      document.getElementById('headerSubtitle').textContent = `Week ${curWeekNum} · ${wObj.phase}`;
+
+      const card = document.getElementById('todayWorkoutCard');
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-teal-100 text-teal-800 dark:bg-teal-950/80 dark:text-teal-300">Today · Week ${curWeekNum}</span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${dObj.day}, ${dObj.date}</span>
+            </div>
+            <h3 class="mt-1.5 text-base font-extrabold leading-snug">${dObj.title}</h3>
+          </div>
+          <button id="todayQuickComplete" aria-label="Toggle Complete" class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-all border-2 ${dObj.completed ? 'bg-emerald-500 border-emerald-500 text-white check-pop' : 'border-slate-300 dark:border-slate-700 text-transparent hover:border-teal-500'}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${dObj.detail}</p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">${dObj.km.toFixed(1)} km planned</span>
+          <button id="todayGoPlanBtn" class="px-3 py-1.5 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 text-xs font-bold min-h-[36px]">Open Week ${curWeekNum}</button>
+          <button id="todayReviseBtn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold min-h-[36px]">Revise / Life Event</button>
+        </div>
+      `;
+      document.getElementById('todayQuickComplete').onclick = () => {
+        dObj.completed = !dObj.completed;
+        dObj.status = dObj.completed ? 'Completed' : (dObj.modified ? 'Modified' : 'Scheduled');
+        saveState();
+        renderAll();
+        showToast(dObj.completed ? 'Workout marked complete! 🎉' : 'Marked incomplete');
+      };
+      document.getElementById('todayGoPlanBtn').onclick = () => {
+        state.selectedWeek = curWeekNum;
+        switchTab('plan');
+        renderPlanTab();
+      };
+      document.getElementById('todayReviseBtn').onclick = () => openReviseModal(curWeekNum - 1, curDayIdx);
+
+      renderRhrWidget();
+      renderMileageChart();
+    }
+
+    function renderRhrWidget() {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayEntry = state.rhrLogs.find(l => l.date === todayKey);
+      const latest = todayEntry || (state.rhrLogs.length ? state.rhrLogs[state.rhrLogs.length - 1] : null);
+      const badge = document.getElementById('rhrBadge');
+      const warn = document.getElementById('rhrWarningBanner');
+      const curWk = detectCurrentWeek();
+
+      if (!latest) {
+        badge.textContent = 'Not logged';
+        badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+        warn.classList.add('hidden');
+      } else {
+        badge.textContent = `${latest.bpm} bpm`;
+        if (latest.bpm >= 75) {
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300';
+          warn.className = 'rounded-xl p-3 text-xs font-semibold border bg-rose-50 border-rose-200 text-rose-800 dark:bg-rose-950/40 dark:border-rose-900 dark:text-rose-300';
+          warn.textContent = `🚨 Red Flag: ${latest.bpm} bpm is +${latest.bpm - 65} bpm above baseline (65 bpm). Rest today and check for post-sickness symptoms.`;
+          warn.classList.remove('hidden');
+        } else if (latest.bpm >= 72) {
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300';
+          warn.className = 'rounded-xl p-3 text-xs font-semibold border bg-amber-50 border-amber-200 text-amber-800 dark:bg-amber-950/40 dark:border-amber-900 dark:text-amber-300';
+          warn.textContent = `⚠️ Elevated RHR (${latest.bpm} bpm, ≥7 bpm above baseline).${curWk <= 2 ? ' Post-sickness safety gate active: skip intensity and prioritize rest!' : ' Consider swapping to easy recovery.'}`;
+          warn.classList.remove('hidden');
+        } else {
+          badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300';
+          warn.classList.add('hidden');
+        }
+      }
+
+      // Render mini SVG RHR chart
+      const container = document.getElementById('rhrChartContainer');
+      const logs = state.rhrLogs.slice(-7);
+      if (logs.length === 0) {
+        container.innerHTML = `<span class="text-[11px] text-slate-400">Log your morning RHR to see your trend</span>`;
+        return;
+      }
+      const w = 320, h = 72, pad = 12;
+      const minBpm = Math.min(55, ...logs.map(l => l.bpm)) - 2;
+      const maxBpm = Math.max(76, ...logs.map(l => l.bpm)) + 2;
+      const yFor = bpm => h - pad - ((bpm - minBpm) / (maxBpm - minBpm)) * (h - pad * 2);
+      const xFor = i => logs.length === 1 ? w / 2 : pad + (i / (logs.length - 1)) * (w - pad * 2);
+
+      const gateY = yFor(72);
+      const pts = logs.map((l, i) => `${xFor(i)},${yFor(l.bpm)}`).join(' ');
+      const circles = logs.map((l, i) => `<circle cx="${xFor(i)}" cy="${yFor(l.bpm)}" r="3.5" fill="${l.bpm >= 72 ? '#f43f5e' : '#0d9488'}" />`).join('');
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
+          <line x1="0" y1="${gateY}" x2="${w}" y2="${gateY}" stroke="#f59e0b" stroke-width="1" stroke-dasharray="4,4" />
+          ${logs.length > 1 ? `<polyline fill="none" stroke="#0d9488" stroke-width="2" points="${pts}" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+          ${circles}
+        </svg>
+      `;
+    }
+
+    function renderMileageChart() {
+      const container = document.getElementById('mileageChart');
+      const totals = state.plan.map(w => getWeekPlannedKm(w));
+      const maxKm = Math.max(...totals, 51.2);
+      const barColors = {
+        sky: 'bg-sky-400', emerald: 'bg-emerald-500', teal: 'bg-teal-400',
+        amber: 'bg-amber-500', indigo: 'bg-indigo-500', rose: 'bg-rose-500'
+      };
+      const curWk = detectCurrentWeek();
+
+      const bars = state.plan.map((w, idx) => {
+        const km = totals[idx];
+        const heightPct = Math.max(8, Math.round((km / maxKm) * 100));
+        const isCurrent = w.week === curWk;
+        return `
+          <button data-jump-week="${w.week}" class="flex flex-col items-center gap-1 flex-1 min-w-[26px] group focus:outline-none">
+            <span class="text-[9px] font-bold tabular-nums text-slate-500 dark:text-slate-400 group-hover:text-teal-600">${km.toFixed(0)}</span>
+            <div class="w-full h-28 flex items-end justify-center">
+              <div class="w-full max-w-[20px] rounded-t-md ${barColors[w.color] || 'bg-teal-500'} ${isCurrent ? 'ring-2 ring-slate-900 dark:ring-white ring-offset-1 dark:ring-offset-slate-900' : 'opacity-85 group-hover:opacity-100'} transition-all" style="height: ${heightPct}%"></div>
+            </div>
+            <span class="text-[9px] font-bold ${isCurrent ? 'text-teal-600 dark:text-teal-400' : 'text-slate-400'}">W${w.week}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `<div class="flex items-end gap-1 pt-2 pb-1 px-0.5 min-w-[340px]">${bars}</div>`;
+      container.querySelectorAll('[data-jump-week]').forEach(btn => {
+        btn.onclick = () => {
+          state.selectedWeek = Number(btn.dataset.jumpWeek);
+          switchTab('plan');
+          renderPlanTab();
+        };
+      });
+    }
+
+    /*************************************************************************
+     * 6. TAB 2: PLAN RENDERING
+     *************************************************************************/
+    function renderPlanTab() {
+      const pills = document.getElementById('weekPillsContainer');
+      const dotColors = {
+        sky: 'bg-sky-400', emerald: 'bg-emerald-500', teal: 'bg-teal-400',
+        amber: 'bg-amber-500', indigo: 'bg-indigo-500', rose: 'bg-rose-500'
+      };
+
+      pills.innerHTML = state.plan.map(w => {
+        const isSel = w.week === state.selectedWeek;
+        const doneCount = w.days.filter(d => d.completed).length;
+        const total = w.days.length;
+        const pct = Math.round((doneCount / total) * 100);
+        return `
+          <button data-wk="${w.week}" class="shrink-0 min-w-[56px] px-2.5 py-2 rounded-2xl border text-center transition-all ${isSel ? 'bg-teal-600 text-white border-teal-600 shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-teal-400'}">
+            <div class="flex items-center justify-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full ${isSel ? 'bg-white' : dotColors[w.color]}"></span>
+              <span class="text-xs font-extrabold">W${w.week}</span>
+            </div>
+            <div class="mt-1.5 w-full h-1 rounded-full ${isSel ? 'bg-white/30' : 'bg-slate-100 dark:bg-slate-800'} overflow-hidden">
+              <div class="h-full ${isSel ? 'bg-white' : 'bg-emerald-500'}" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+      pills.querySelectorAll('[data-wk]').forEach(btn => {
+        btn.onclick = () => {
+          state.selectedWeek = Number(btn.dataset.wk);
+          saveState();
+          renderPlanTab();
+        };
+      });
+
+      // All Weeks Overview Table
+      const ov = document.getElementById('allWeeksOverview');
+      ov.classList.toggle('hidden', !state.showOverview);
+      document.getElementById('toggleOverviewBtn').textContent = state.showOverview ? 'Hide Table' : 'All Weeks Table';
+      if (state.showOverview) {
+        const grandTotal = state.plan.reduce((s, w) => s + getWeekPlannedKm(w), 0);
+        document.getElementById('overviewGrandTotal').textContent = `${grandTotal.toFixed(1)} km`;
+        document.getElementById('allWeeksTableBody').innerHTML = state.plan.map((w, idx) => {
+          const pKm = getWeekPlannedKm(w);
+          const cKm = getWeekCompletedKm(w);
+          const wow = getWoWInfo(idx);
+          const pctStr = wow.pct === null ? '—' : `${wow.pct > 0 ? '+' : ''}${wow.pct}%`;
+          return `
+            <tr data-row-wk="${w.week}" class="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 ${w.week === state.selectedWeek ? 'bg-teal-50/70 dark:bg-teal-950/30' : ''}">
+              <td class="px-3 py-2 font-extrabold">W${w.week}</td>
+              <td class="px-2 py-2 text-slate-600 dark:text-slate-300 truncate max-w-[100px]">${w.phase}</td>
+              <td class="px-2 py-2 text-right font-semibold tabular-nums">${pKm.toFixed(1)}</td>
+              <td class="px-2 py-2 text-right text-emerald-600 dark:text-emerald-400 font-semibold tabular-nums">${cKm.toFixed(1)}</td>
+              <td class="px-3 py-2 text-right"><span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${wow.badgeClass}">${pctStr}</span></td>
+            </tr>
+          `;
+        }).join('');
+        document.querySelectorAll('[data-row-wk]').forEach(tr => {
+          tr.onclick = () => {
+            state.selectedWeek = Number(tr.dataset.rowWk);
+            state.showOverview = false;
+            renderPlanTab();
+          };
+        });
+      }
+
+      // Selected Week Header Card
+      const wkIdx = state.selectedWeek - 1;
+      const wObj = state.plan[wkIdx];
+      const plannedKm = getWeekPlannedKm(wObj);
+      const completedKm = getWeekCompletedKm(wObj);
+      const wow = getWoWInfo(wkIdx);
+      const deltaStr = wow.delta === null ? '—' : `${wow.delta > 0 ? '+' : ''}${wow.delta.toFixed(1)} km`;
+      const pctStr = wow.pct === null ? '—' : `${wow.pct > 0 ? '+' : ''}${wow.pct}%`;
+
+      document.getElementById('weekHeaderCard').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${wObj.phase}</span>
+            <h3 class="mt-1.5 text-lg font-extrabold">Week ${wObj.week}</h3>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400">${wObj.dates}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold ${wow.badgeClass}">${pctStr}</span>
+        </div>
+        ${wObj.travelBadge ? `<div class="rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 px-3 py-2 text-xs font-bold text-indigo-800 dark:text-indigo-200">${wObj.travelBadge}</div>` : ''}
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2">
+            <div class="text-sm font-extrabold tabular-nums">${plannedKm.toFixed(1)}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">Planned km</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2">
+            <div class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">${completedKm.toFixed(1)}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">Done km</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2">
+            <div class="text-sm font-extrabold tabular-nums">${deltaStr}</div>
+            <div class="text-[10px] text-slate-500 dark:text-slate-400">WoW Delta</div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 rounded-xl p-3 border border-slate-100 dark:border-slate-800">
+          <strong>Coach Note:</strong> ${wObj.note}
+        </p>
+      `;
+
+      // Daily Workout Cards
+      const dailyContainer = document.getElementById('dailyCardsContainer');
+      const catStyle = {
+        'Calisthenics': 'bg-violet-100 text-violet-700 dark:bg-violet-950/60 dark:text-violet-300',
+        'Easy Run': 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300',
+        'Tempo Run': 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
+        'Long Run': 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+        'Rest/Mobility': 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
+        'Marathon Race': 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300'
+      };
+
+      dailyContainer.innerHTML = wObj.days.map((d, dIdx) => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border ${d.completed ? 'border-emerald-300 dark:border-emerald-800/80' : 'border-slate-200 dark:border-slate-800'} p-4 shadow-sm space-y-2.5 transition-all">
+          <div class="flex items-start gap-3">
+            <button data-toggle-day="${dIdx}" aria-label="Complete ${d.day}" class="mt-0.5 w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 transition-all border-2 ${d.completed ? 'bg-emerald-500 border-emerald-500 text-white check-pop' : 'border-slate-300 dark:border-slate-700 text-transparent hover:border-teal-500'}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-extrabold">${d.day}, ${d.date}</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${catStyle[d.cat] || catStyle['Easy Run']}">${d.cat}</span>
+                ${d.km > 0 ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 dark:bg-slate-800 tabular-nums">${d.km.toFixed(1)} km</span>` : ''}
+                ${d.modified ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300">Modified</span>` : ''}
+              </div>
+              <h4 class="mt-1 text-sm font-bold leading-snug ${d.completed ? 'line-through text-slate-400 dark:text-slate-500' : ''}">${d.title}</h4>
+              <p class="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${d.detail}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800">
+            <button data-revise-day="${dIdx}" class="min-h-[38px] px-3 rounded-xl text-xs font-bold text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/40 hover:bg-teal-100 transition-colors">
+              Revise / Life Event
+            </button>
+            <div class="flex items-center gap-1.5">
+              <label class="text-[11px] font-semibold text-slate-400">Actual:</label>
+              <input data-actual-km="${dIdx}" type="number" step="0.1" min="0" placeholder="${d.km.toFixed(1)}" value="${d.actualKm !== null && d.actualKm !== '' ? d.actualKm : ''}" class="w-16 min-h-[36px] px-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-right tabular-nums" />
+              <span class="text-[11px] text-slate-400">km</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      dailyContainer.querySelectorAll('[data-toggle-day]').forEach(btn => {
+        btn.onclick = () => {
+          const i = Number(btn.dataset.toggleDay);
+          const dayObj = wObj.days[i];
+          dayObj.completed = !dayObj.completed;
+          dayObj.status = dayObj.completed ? 'Completed' : (dayObj.modified ? 'Modified' : 'Scheduled');
+          saveState();
+          renderAll();
+        };
+      });
+      dailyContainer.querySelectorAll('[data-revise-day]').forEach(btn => {
+        btn.onclick = () => openReviseModal(wkIdx, Number(btn.dataset.reviseDay));
+      });
+      dailyContainer.querySelectorAll('[data-actual-km]').forEach(inp => {
+        inp.onchange = () => {
+          const i = Number(inp.dataset.actualKm);
+          wObj.days[i].actualKm = inp.value === '' ? null : Number(inp.value);
+          saveState();
+          renderTodayDashboard();
+          renderPlanTab();
+        };
+      });
+    }
+
+    /*************************************************************************
+     * 7. REVISE WORKOUT MODAL
+     *************************************************************************/
+    let reviseTarget = { wkIdx: 0, dayIdx: 0 };
+
+    function openReviseModal(wkIdx, dayIdx) {
+      reviseTarget = { wkIdx, dayIdx };
+      const wObj = state.plan[wkIdx];
+      const dObj = wObj.days[dayIdx];
+      document.getElementById('reviseModalSubtitle').textContent = `Week ${wObj.week} · ${dObj.day}, ${dObj.date}`;
+      document.getElementById('reviseStatus').value = dObj.status || 'Scheduled';
+      document.getElementById('reviseKm').value = dObj.km;
+      document.getElementById('reviseTitle').value = dObj.title;
+      document.getElementById('reviseDetail').value = dObj.detail;
+
+      const swapSel = document.getElementById('swapDaySelect');
+      swapSel.innerHTML = wObj.days.map((od, i) => i === dayIdx ? '' : `<option value="${i}">${od.day} (${od.date}) — ${od.km} km</option>`).join('');
+
+      document.getElementById('reviseModal').classList.remove('hidden');
+    }
+
+    function setupReviseModal() {
+      const modal = document.getElementById('reviseModal');
+      document.getElementById('closeReviseModal').onclick = () => modal.classList.add('hidden');
+      modal.onclick = e => { if (e.target === modal) modal.classList.add('hidden'); };
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.onclick = () => {
+          const preset = btn.dataset.preset;
+          const dObj = state.plan[reviseTarget.wkIdx].days[reviseTarget.dayIdx];
+          if (preset === 'sick') {
+            document.getElementById('reviseStatus').value = 'Skipped/Rest';
+            document.getElementById('reviseKm').value = 0;
+            document.getElementById('reviseTitle').value = 'Sick / Dizzy — Rest & Recovery';
+            document.getElementById('reviseDetail').value = 'Safety skip logged. Prioritize sleep, hydration, and monitor morning RHR before resuming.';
+          } else if (preset === 'weather') {
+            document.getElementById('reviseStatus').value = 'Modified';
+            document.getElementById('reviseKm').value = 0;
+            document.getElementById('reviseTitle').value = 'Indoor Mobility / Easy Strength';
+            document.getElementById('reviseDetail').value = 'Swapped due to weather / PM2.5 air quality: 20 min gentle mobility, core, and light band activation.';
+          } else if (preset === 'trim') {
+            const trimmed = Math.round((Number(dObj.km) * 0.75) * 2) / 2;
+            document.getElementById('reviseStatus').value = 'Modified';
+            document.getElementById('reviseKm').value = trimmed;
+            document.getElementById('reviseTitle').value = `${dObj.origTitle} (Trimmed -25%)`;
+            document.getElementById('reviseDetail').value = `${dObj.origDetail} [Schedule trim: reduced to ${trimmed} km.]`;
+          } else if (preset === 'easy') {
+            document.getElementById('reviseStatus').value = 'Modified';
+            document.getElementById('reviseTitle').value = `${dObj.origTitle} (Easy Cap)`;
+            document.getElementById('reviseDetail').value = `Fatigue/Heat cap: keep full ${dObj.km} km strictly easy conversational pace (8:00–8:30/km), no tempo/MP surges.`;
+          }
+        };
+      });
+
+      document.getElementById('applySwapBtn').onclick = () => {
+        const otherIdx = Number(document.getElementById('swapDaySelect').value);
+        const wObj = state.plan[reviseTarget.wkIdx];
+        const a = wObj.days[reviseTarget.dayIdx];
+        const b = wObj.days[otherIdx];
+        ['cat', 'title', 'detail', 'km'].forEach(k => {
+          const tmp = a[k]; a[k] = b[k]; b[k] = tmp;
+        });
+        a.modified = true; b.modified = true;
+        saveState();
+        modal.classList.add('hidden');
+        renderAll();
+        showToast(`Swapped ${a.day} ↔ ${b.day}`);
+      };
+
+      document.getElementById('restoreDayBtn').onclick = () => {
+        const dObj = state.plan[reviseTarget.wkIdx].days[reviseTarget.dayIdx];
+        dObj.title = dObj.origTitle;
+        dObj.detail = dObj.origDetail;
+        dObj.km = dObj.origKm;
+        dObj.status = dObj.completed ? 'Completed' : 'Scheduled';
+        dObj.modified = false;
+        saveState();
+        modal.classList.add('hidden');
+        renderAll();
+        showToast('Restored original PDF workout');
+      };
+
+      document.getElementById('saveReviseBtn').onclick = () => {
+        const dObj = state.plan[reviseTarget.wkIdx].days[reviseTarget.dayIdx];
+        dObj.status = document.getElementById('reviseStatus').value;
+        dObj.km = Math.max(0, Number(document.getElementById('reviseKm').value) || 0);
+        dObj.title = document.getElementById('reviseTitle').value.trim() || dObj.origTitle;
+        dObj.detail = document.getElementById('reviseDetail').value.trim();
+        dObj.modified = true;
+        if (dObj.status === 'Completed') dObj.completed = true;
+        if (dObj.status === 'Skipped/Rest') dObj.completed = false;
+        saveState();
+        modal.classList.add('hidden');
+        renderAll();
+        showToast('Workout updated!');
+      };
+    }
+
+    /*************************************************************************
+     * 8. TAB 3: FUELING & SPLIT CALCULATORS
+     *************************************************************************/
+    function formatHMS(totalMinutes) {
+      const hrs = Math.floor(totalMinutes / 60);
+      const mins = Math.floor(totalMinutes % 60);
+      return `${hrs}:${String(mins).padStart(2, '0')}:00`;
+    }
+
+    function updateCalculators() {
+      const fm = Number(document.getElementById('fuelMinutes').value);
+      const fc = Number(document.getElementById('fuelCarbs').value);
+      const fs = Number(document.getElementById('fuelSodium').value);
+      state.calculators.fuelMinutes = fm;
+      state.calculators.fuelCarbs = fc;
+      state.calculators.fuelSodium = fs;
+
+      const hrs = fm / 60;
+      const totalCarbs = Math.round(fc * hrs);
+      const totalSodium = Math.round(fs * hrs);
+      const gelsLow = Math.floor(totalCarbs / 25);
+      const gelsHigh = Math.ceil(totalCarbs / 22);
+      const avgGels = (gelsLow + gelsHigh) / 2;
+      const interval = Math.max(15, Math.round(fm / avgGels));
+
+      document.getElementById('fuelFinishDisplay').textContent = formatHMS(fm);
+      document.getElementById('fuelMinsLabel').textContent = `${fm} min (${Math.floor(fm/60)}h ${fm%60}m)`;
+      document.getElementById('fuelCarbsLabel').textContent = `${fc} g/hr`;
+      document.getElementById('fuelSodiumLabel').textContent = `${fs} mg/hr`;
+      document.getElementById('outTotalCarbs').textContent = `${totalCarbs} g`;
+      document.getElementById('outTotalSodium').textContent = `${totalSodium.toLocaleString()} mg`;
+      document.getElementById('outGelCount').textContent = `${gelsLow}–${gelsHigh}`;
+      document.getElementById('outGelInterval').textContent = `Aim for 1 gel every ~${interval} minutes + sips from your 500 mL homemade honey-salt-water soft flask.`;
+
+      // Split Planner
+      const sm = Number(document.getElementById('splitMinutes').value);
+      state.calculators.splitMinutes = sm;
+      const paceSec = (sm * 60) / 42.195;
+      const pMin = Math.floor(paceSec / 60);
+      const pSec = Math.round(paceSec % 60);
+      document.getElementById('splitPaceLabel').textContent = `${pMin}:${String(pSec).padStart(2, '0')} /km`;
+
+      const marks = [5, 10, 15, 21.1, 25, 30, 35, 40, 42.2];
+      document.getElementById('splitTableBody').innerHTML = marks.map(dist => {
+        const elSec = Math.round((dist / 42.195) * sm * 60);
+        const h = Math.floor(elSec / 3600);
+        const m = Math.floor((elSec % 3600) / 60);
+        const s = elSec % 60;
+        const elStr = `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        const clockStr = `${h === 0 ? 12 : h}:${String(m).padStart(2, '0')} AM`;
+        return `
+          <tr class="${dist === 42.2 ? 'font-extrabold bg-teal-50/70 dark:bg-teal-950/40' : ''}">
+            <td class="px-3 py-2">${dist === 21.1 ? '21.1 km (Half)' : dist === 42.2 ? '42.2 km (Finish)' : dist + ' km'}</td>
+            <td class="px-3 py-2 text-right">${elStr}</td>
+            <td class="px-3 py-2 text-right text-slate-500 dark:text-slate-400">${clockStr}</td>
+          </tr>
+        `;
+      }).join('');
+      saveState();
+    }
+
+    /*************************************************************************
+     * 9. TAB 4: REMINDERS & .ICS EXPORT
+     *************************************************************************/
+    function renderRemindersTab() {
+      const cats = ['All', 'Recovery', 'Milestones', 'Taiwan Trip', 'Race Week', 'Custom'];
+      document.getElementById('reminderFilterPills').innerHTML = cats.map(c => `
+        <button data-rcat="${c}" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${state.reminderFilter === c ? 'bg-teal-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300'}">${c}</button>
+      `).join('');
+      document.querySelectorAll('[data-rcat]').forEach(btn => {
+        btn.onclick = () => { state.reminderFilter = btn.dataset.rcat; renderRemindersTab(); };
+      });
+
+      const done = state.reminders.filter(r => r.done).length;
+      const total = state.reminders.length;
+      document.getElementById('reminderProgressText').textContent = `${done} / ${total} done`;
+      document.getElementById('reminderProgressBar').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+
+      const filtered = state.reminderFilter === 'All' ? state.reminders : state.reminders.filter(r => r.cat === state.reminderFilter);
+      document.getElementById('remindersList').innerHTML = filtered.map(r => `
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm flex items-start gap-3">
+          <button data-rem-toggle="${r.id}" class="mt-0.5 w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border-2 transition-all ${r.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 dark:border-slate-700 text-transparent'}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-0.5">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${r.cat}</span>
+              ${r.due ? `<span class="text-[10px] font-semibold text-teal-600 dark:text-teal-400">${r.due}</span>` : ''}
+            </div>
+            <p class="text-xs leading-relaxed ${r.done ? 'line-through text-slate-400' : 'font-medium'}">${r.text}</p>
+          </div>
+          ${r.cat === 'Custom' ? `<button data-rem-del="${r.id}" class="text-xs text-slate-400 hover:text-rose-500 px-1.5 py-1">✕</button>` : ''}
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-rem-toggle]').forEach(btn => {
+        btn.onclick = () => {
+          const item = state.reminders.find(x => x.id === btn.dataset.remToggle);
+          if (item) { item.done = !item.done; saveState(); renderRemindersTab(); }
+        };
+      });
+      document.querySelectorAll('[data-rem-del]').forEach(btn => {
+        btn.onclick = () => {
+          state.reminders = state.reminders.filter(x => x.id !== btn.dataset.remDel);
+          saveState(); renderRemindersTab(); showToast('Reminder deleted');
+        };
+      });
+    }
+
+    function downloadIcs() {
+      const events = [
+        { date: '20270102', title: 'APM W1 Long Run: 7.0 km Easy' },
+        { date: '20270109', title: 'APM W2 Long Run: 10.0 km Easy' },
+        { date: '20270116', title: 'APM W3 Long Run: 13.0 km Easy' },
+        { date: '20270123', title: 'APM W4 Long Run: 15.0 km Easy (Test 500 mL soft flask)' },
+        { date: '20270130', title: 'APM W5 Long Run: 17.0 km (14E + 3 MP, 1 gel)' },
+        { date: '20270206', title: 'APM W6 Cutback Long Run: 12.0 km' },
+        { date: '20270213', title: 'APM W7 Long Run: 19.0 km (14E + 5 MP)' },
+        { date: '20270220', title: 'APM W8 Long Run: 21.0 km Easy (Half-Marathon dist.)' },
+        { date: '20270227', title: 'APM W9 Cutback Long Run: 16.0 km' },
+        { date: '20270306', title: 'APM W10 Long Run: 22.0 km (14E + 8 MP, full fuel rehearsal)' },
+        { date: '20270313', title: 'APM W11 PEAK Long Run: 25.0 km (16E + 9 MP)' },
+        { date: '20270319', title: 'Taiwan Departure: Flight Z2 128 MNL→TPE' },
+        { date: '20270320', title: 'APM W12 Taper Long Run: 16.0 km (Taipei)' },
+        { date: '20270324', title: 'Jiufen Overnight (Mar 24–25) — keep legs easy!' },
+        { date: '20270327', title: 'APM W13 Long Run: 10.0 km AM + Return Z2 127 TPE→MNL 8:25 PM' },
+        { date: '20270404', title: 'RACE DAY: Ayala Philippine Marathon 2027 (Sub-5:00) — 12:00 AM GMT+8' },
+      ];
+      let ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//APM2027//Sub5Trainer//EN\r\nCALSCALE:GREGORIAN\r\n';
+      events.forEach((ev, i) => {
+        ics += `BEGIN:VEVENT\r\nUID:apm2027-${i}@sub5trainer\r\nDTSTART;VALUE=DATE:${ev.date}\r\nSUMMARY:${ev.title}\r\nEND:VEVENT\r\n`;
+      });
+      ics += 'END:VCALENDAR';
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'APM-2027-Training-Calendar.ics';
+      a.click();
+      showToast('Calendar (.ics) downloaded!');
+    }
+
+    /*************************************************************************
+     * 10. RENDER ALL & INIT LISTENERS
+     *************************************************************************/
+    function renderAll() {
+      applyTheme();
+      renderTodayDashboard();
+      renderPlanTab();
+      renderRemindersTab();
+    }
+
+    window.onload = () => {
+      loadState();
+      // Restore calculator sliders
+      document.getElementById('fuelMinutes').value = state.calculators.fuelMinutes;
+      document.getElementById('fuelCarbs').value = state.calculators.fuelCarbs;
+      document.getElementById('fuelSodium').value = state.calculators.fuelSodium;
+      document.getElementById('splitMinutes').value = state.calculators.splitMinutes;
+      updateCalculators();
+      renderAll();
+      switchTab(state.activeTab || 'today');
+      setInterval(updateCountdown, 60000);
+
+      // Header & Nav Buttons
+      document.getElementById('themeToggleBtn').onclick = () => {
+        state.darkMode = !state.darkMode;
+        applyTheme(); saveState();
+      };
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+      document.getElementById('toggleOverviewBtn').onclick = () => {
+        state.showOverview = !state.showOverview;
+        renderPlanTab();
+      };
+
+      // RHR Log
+      document.getElementById('saveRhrBtn').onclick = () => {
+        const val = Number(document.getElementById('rhrInput').value);
+        if (!val || val < 35 || val > 140) { showToast('Enter a valid RHR (35–140 bpm)'); return; }
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const existing = state.rhrLogs.find(l => l.date === todayKey);
+        if (existing) existing.bpm = val; else state.rhrLogs.push({ date: todayKey, bpm: val });
+        document.getElementById('rhrInput').value = '';
+        saveState();
+        renderRhrWidget();
+        showToast(`Logged RHR: ${val} bpm`);
+      };
+
+      // Calculators
+      ['fuelMinutes', 'fuelCarbs', 'fuelSodium', 'splitMinutes'].forEach(id => {
+        document.getElementById(id).oninput = updateCalculators;
+      });
+      document.querySelectorAll('.split-preset-btn').forEach(btn => {
+        btn.onclick = () => {
+          document.getElementById('splitMinutes').value = btn.dataset.presetMin;
+          updateCalculators();
+        };
+      });
+
+      // Reminders
+      document.getElementById('addReminderForm').onsubmit = e => {
+        e.preventDefault();
+        const text = document.getElementById('newReminderText').value.trim();
+        if (!text) return;
+        state.reminders.unshift({
+          id: 'c_' + Date.now(),
+          cat: document.getElementById('newReminderCategory').value,
+          due: document.getElementById('newReminderDate').value.trim(),
+          text,
+          done: false
+        });
+        document.getElementById('newReminderText').value = '';
+        document.getElementById('newReminderDate').value = '';
+        saveState();
+        renderRemindersTab();
+        showToast('Reminder added!');
+      };
+      document.getElementById('exportIcsBtn').onclick = downloadIcs;
+      document.getElementById('settingsExportIcsBtn').onclick = downloadIcs;
+
+      // Modals
+      setupReviseModal();
+      const sModal = document.getElementById('settingsModal');
+      document.getElementById('settingsBtn').onclick = () => sModal.classList.remove('hidden');
+      document.getElementById('closeSettingsModal').onclick = () => sModal.classList.add('hidden');
+      sModal.onclick = e => { if (e.target === sModal) sModal.classList.add('hidden'); };
+
+      const lModal = document.getElementById('legendModal');
+      document.getElementById('legendBtn').onclick = () => lModal.classList.remove('hidden');
+      document.getElementById('closeLegendModal').onclick = () => lModal.classList.add('hidden');
+      lModal.onclick = e => { if (e.target === lModal) lModal.classList.add('hidden'); };
+
+      // Export / Import JSON
+      document.getElementById('exportJsonBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `APM-2027-Backup-${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        showToast('Backup JSON downloaded!');
+      };
+      document.getElementById('importJsonInput').onchange = e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed.plan && parsed.plan.length === 14) {
+              state = { ...state, ...parsed };
+              saveState();
+              renderAll();
+              sModal.classList.add('hidden');
+              showToast('Backup restored successfully!');
+            } else {
+              showToast('Invalid backup file format');
+            }
+          } catch {
+            showToast('Could not read JSON file');
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      // Reset Confirmation
+      document.getElementById('resetPlanBtn').onclick = () => {
+        document.getElementById('resetDoubleCheck').classList.remove('hidden');
+      };
+      document.getElementById('cancelResetBtn').onclick = () => {
+        document.getElementById('resetDoubleCheck').classList.add('hidden');
+      };
+      document.getElementById('confirmResetBtn').onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state.plan = cloneDefaultPlan();
+        state.reminders = JSON.parse(JSON.stringify(DEFAULT_REMINDERS));
+        state.rhrLogs = [];
+        document.getElementById('resetDoubleCheck').classList.add('hidden');
+        sModal.classList.add('hidden');
+        saveState();
+        renderAll();
+        showToast('Plan reset to original PDF values');
+      };
+    };
+  </script>
+</body>
+</html>
